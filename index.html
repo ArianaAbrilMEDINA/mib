@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIB: Archivo Confidencial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --mib-black: #050505;
+            --terminal-green: #00ff41; /* Verde Hacker */
+            --flash-white: #ffffff;
+            --alert-red: #ff3333;
+            --grid-line: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--mib-black);
+            color: #ccc;
+            font-family: 'Courier Prime', monospace;
+            overflow-x: hidden;
+            border-left: 5px solid #111;
+            border-right: 5px solid #111;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px; /* Efecto grilla suave */
+        }
+
+        /* --- TIPOGRAFÍA --- */
+        h1, h2, h3 { 
+            font-family: 'Orbitron', sans-serif; 
+            text-transform: uppercase; 
+            letter-spacing: 3px;
+            color: #fff;
+        }
+        
+        .classified-stamp {
+            border: 2px solid var(--alert-red);
+            color: var(--alert-red);
+            padding: 5px 15px;
+            display: inline-block;
+            font-weight: bold;
+            transform: rotate(-2deg);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- SECCIONES --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-bottom: 1px dashed #333;
+        }
+
+        /* 1. HERO (LOGO) */
+        #hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #111 0%, #000 80%);
+        }
+        /* NUEVO ESTILO PARA LA IMAGEN DEL LOGO */
+        .main-logo-img {
+            width: 80%;           /* Ancho responsivo */
+            max-width: 600px;     /* Ancho máximo para que no sea enorme en PC */
+            height: auto;         /* Mantiene la proporción */
+            margin-bottom: 20px;  /* Espacio debajo */
+            /* Un filtro de sombra blanca para que parezca metálico/brillante */
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
+        }
+
+        /* 2. EL NEURALIZADOR (Flash) */
+        #neuralyzer-section {
+            text-align: center;
+            position: relative;
+        }
+        .flash-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .flash-anim { animation: flashBurst 1.2s ease-out; }
+        
+        @keyframes flashBurst {
+            0% { opacity: 0; }
+            5% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .hidden-text { 
+            filter: blur(8px); 
+            opacity: 0.3; 
+            transition: 1s; 
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .revealed { filter: blur(0); opacity: 1; color: var(--terminal-green); text-shadow: 0 0 5px var(--terminal-green); }
+
+        .neural-btn {
+            background: #222; color: #fff; border: 2px solid #666;
+            padding: 15px 40px; font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            cursor: pointer; margin-bottom: 30px; border-radius: 50px;
+            background: linear-gradient(to bottom, #444, #111);
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.2), 0 0 10px red;
+            transition: 0.2s;
+        }
+        .neural-btn:active { background: white; box-shadow: 0 0 60px white; border-color: white; color: black; }
+
+        /* 3. AGENT FILES (Fichas) */
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .file-card {
+            background: rgba(0, 255, 65, 0.05);
+            border: 1px solid var(--terminal-green);
+            padding: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        /* ESTO ES NUEVO: Hace que la imagen llene el cuadro */
+        .file-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Recorta para llenar sin estirar */
+            filter: grayscale(100%) contrast(1.2); /* Efecto blanco y negro tipo ficha policial */
+        }
+        .file-data h3 { color: var(--terminal-green); margin-bottom: 10px; font-size: 1.2rem; }
+        .file-data p { font-size: 0.8rem; line-height: 1.5; color: #ccc; margin-bottom: 5px; }
+
+        /* 4. THE BUG (Base de Datos) */
+        .db-entry {
+            border-left: 4px solid var(--alert-red);
+            padding: 30px;
+            margin: 40px 0;
+            background: linear-gradient(90deg, rgba(255, 51, 51, 0.1), transparent);
+            position: relative;
+        }
+        .db-entry::before {
+            content: "THREAT LEVEL: EXTREME";
+            position: absolute; top: -12px; left: 10px;
+            background: var(--mib-black);
+            color: var(--alert-red);
+            padding: 0 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        /* 5. GALAXY (Animación) */
+        .galaxy-box {
+            border: 1px solid var(--terminal-green);
+            padding: 40px;
+            text-align: center;
+            margin-top: 30px;
+            background: rgba(0,0,0,0.5);
+        }
+        .galaxy-orb {
+            width: 60px; height: 60px;
+            background: radial-gradient(circle at 30% 30%, #fff, #0099ff, #000);
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 0 25px #0099ff;
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* 6. CLIMAX (Columnas) */
+        .climax-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        .climax-text { flex: 2; text-align: justify; line-height: 1.6; }
+        .climax-visual { flex: 1; text-align: center; border: 1px solid #333; padding: 20px; }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 0.7rem;
+            color: #555;
+            letter-spacing: 2px;
+            border-top: 1px solid #222;
+        }
+     /* --- ESTILOS PARA EL VIDEO TERMINAL --- */
+        /* El contenedor que hace que el video mantenga su proporción y tenga borde verde */
+        /* ESTILO PARA VIDEO LOCAL (DESCARGADO) */
+        .video-terminal-frame {
+            width: 100%;
+            border: 3px solid var(--terminal-green); /* Borde verde neón */
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.4); /* Resplandor */
+            background: #000;
+            padding: 2px; /* Un pequeño espacio entre el borde y el video */
+            margin-bottom: 15px;
+        }
+
+        .video-terminal-frame video {
+            width: 100%;      /* Ocupa todo el ancho del marco */
+            height: auto;     /* Mantiene la proporción correcta */
+            display: block;   /* Quita espacios extraños abajo */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="flash-screen" class="flash-overlay"></div>
+
+    <section id="hero">
+        <img src="images/logo.png" alt="Men in Black Logo" class="main-logo-img">
+        <div style="margin-top: 40px; border: 1px solid var(--terminal-green); padding: 10px 20px; color: var(--terminal-green); display: inline-block;">
+            CLASSIFIED ARCHIVE
+        </div>
+    </section>
+
+    <section id="intro">
+        <div class="classified-stamp">TOP SECRET</div>
+        <h2 style="color: #fff; margin-bottom: 20px;">Introduction</h2>
+        
+        <p style="margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; color: #ddd; line-height: 1.6;">
+            On a highway, the agents <strong>Kay y Dee</strong> intercept a disguised alien. Kay eliminates the threat, but Dee is tired. Kay understands that his partner must retreat. <br><br>
+        </p>
+
+        <button class="neural-btn" onclick="triggerFlash()">🔴 ACTIVATE NEURALYZER</button>
+
+        <div id="memory-text" class="hidden-text">
+            <p style="font-size: 1.1rem; border-left: 3px solid var(--terminal-green); padding-left: 20px;">
+                "This is the last time for Dee," thought Kay.
+                <br> "He's tired. We can't use him again"
+                <br>"It's OK," he said. And he aimed his neuralyzer at Dee.
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: #fff;">
+                >> Memory erased.
+            </p>
+        </div>
+    </section>
+
+    <section id="recruitment">
+        <h2>New Recruit Identified</h2>
+        <p style="margin-bottom: 30px;">James Edwards: New York City police. Chase a cephalopod on foot. Unlimited potential.</p>
+
+        <div class="files-grid">
+            <div class="file-card">
+                <div class="file-photo">
+                    <img src="images/willSmith.png" alt="J">
+                </div>
+                <div class="file-data">
+                    <h3>Agent J</h3>
+                    <p><strong>Civil name:</strong> James Edwards</p>
+                    <p><strong>Qualities:</strong> Impulsive, intuitive, brave, decisive, empathetic, and humane</p>
+                    <p><em>"I've done it!"</em></p>
+                </div>
+            </div>
+            
+            <div class="file-card">
+                <div class="file-photo">
+                    <img src="images/viejito.png" alt="K">
+                </div>
+                <div class="file-data">
+                    <h3>Agent K</h3>
+                    <p><strong>Status:</strong> Veteran</p>
+                    <p><strong>Qualities:</strong> Experienced, meticulous, cold, professional, protective and responsible.</p>
+                    <p><em>"This is called a neuralyzer."</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="threat">
+    <div class="db-entry">
+        <h2 style="color: var(--alert-red);">TARGET: "THE BUG"</h2>
+        <ul style="list-style: none; color: #ccc; font-size: 1.2rem; line-height: 2;">
+            <li> <strong>Species:</strong> Giant Cockroach Alien</li>
+            <li> <strong>Disguise:</strong> "Edgar Suit" (Rotting Human Skin)</li>
+            <li> <strong>Mission:</strong> Steal the Galaxy on Orion's Belt</li>
+        </ul>
+    </div>
+</section>
+
+    <section id="mystery">
+        <h2>The Third Galaxy</h2>
+        <p style="text-align: center; margin-bottom: 20px;">An Arquillian war threatens Earth.</p>
+        
+        <div class="galaxy-box">
+            <div class="galaxy-orb"></div>
+            <p style="font-size: 1.3rem; color: #fff; font-weight: bold; font-family: 'Orbitron';">
+                "The galaxy is in Orion's Belt."
+            </p>
+            <hr style="border: 0; border-top: 1px solid var(--terminal-green); margin: 20px 0; opacity: 0.3;">
+            <p style="font-size: 0.9rem; color: #aaa;">
+                <strong>Analysis:</strong> It is not the constellation of stars. <br>
+                <strong>Result:</strong> It's the collar of Rosenberg's cat, named Orion.
+            </p>
+        </div>
+    </section>
+
+    <section id="climax">
+        <h2 style="margin-bottom: 20px;">MISSION REPORT: WORLD'S FAIR</h2>
+    <div class="climax-container">
+        <div class="climax-text" style="font-size: 1.1rem;">
+            <p><strong>TACTIC:</strong> Agent J distracts target.</p>
+            <p><strong>ACTION:</strong> Agent K retrieves weapon from <em>inside</em> the alien.</p>
+            <p><strong>RESULT:</strong> Target eliminated. Earth saved.</p>
+        </div>
+            
+            <div class="climax-visual">
+                
+                <div class="video-terminal-frame">
+                    <video controls>
+                        <source src="images/final.mp4" type="video/mp4">
+                        Video not available
+                    </video>
+                </div>
+
+                <p style="color: var(--terminal-green); font-weight: bold; letter-spacing: 2px; font-size: 0.9rem;">
+                    >> VISUAL EVIDENCE: NEUTRALIZATION CONFIRMED
+                </p>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; background: #111; padding: 20px; border: 1px solid #333; text-align: center;">
+            <h3>FINAL REPORT</h3>
+            <p style="color: #888; margin-top: 10px;">Agent K: Retired (Memory erased).</p>
+            <p style="color: var(--terminal-green);">Agent L (Laurel): New partner.</p>
+            <p style="color: var(--terminal-green);">Agent J: PROMOTED</p>
+        </div>
+    </section>
+
+    <footer>
+        ARIANA ABRIL MEDINA • INSTITUTO SAN AGUSTIN
+    </footer>
+
+    <script>
+        function triggerFlash() {
+            // 1. Efecto Flash Blanco
+            const flash = document.getElementById('flash-screen');
+            // Reiniciar animación para poder clickear varias veces
+            flash.classList.remove('flash-anim'); 
+            void flash.offsetWidth; // Truco técnico para reiniciar el CSS
+            flash.classList.add('flash-anim');
+
+            // 2. Revelar Texto Borroso
+            const text = document.getElementById('memory-text');
+            // Esperamos 200ms (cuando la pantalla está blanca) para cambiar el texto
+            setTimeout(() => {
+                text.classList.add('revealed');
+            }, 200); 
+        }
+    </script>
+
+</body>
+</html>
